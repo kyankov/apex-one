@@ -1,0 +1,37 @@
+# Credentials — never commit
+config.json
+.env
+*.key
+*.pem
+
+# Trained models and data
+*.pkl
+*.joblib
+*.parquet
+*.npz
+*.db
+*.sqlite
+
+# Runtime state
+active_position.json
+paper_position.json
+runtime_state.json
+state.json
+session_*.json
+
+# Logs
+*.log
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
