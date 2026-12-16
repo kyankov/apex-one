@@ -1,9 +1,14 @@
-# APEX One — infrastructure modules
+# TICKDECK (formerly APEX One) — infrastructure modules
 
-A desktop research station for crypto perpetual futures: data ingestion, indicators,
-a calibrated machine-learning ensemble, walk-forward backtesting, and live execution
-against an exchange API. About **38,000 lines of Python across 24 modules**, running
-24/7 on an Ubuntu server under cron and a watchdog.
+TICKDECK is a real-time market-data platform I have been building since mid-2025. It runs
+24/7 on an Ubuntu server with real capital: today about **61,000 lines of Python in 83 modules**,
+tracking **46 assets** on Hyperliquid — crypto, gold, silver, oil, stock indices and equities —
+through **20+ independent signal paths**, with risk controls, monitoring that reconciles the
+server against the exchange, and a separate web console for invited users
+([tickdeck.xyz](https://tickdeck.xyz)).
+
+This repository is a frozen snapshot from August 2026, when the project was still called
+APEX One and traded a single crypto asset (~38,000 lines across 24 modules at the time).
 
 **This repository is a selected sample — roughly 7,400 lines of the infrastructure
 layer.** The signal engine, the ML ensemble and the execution path stay private.
@@ -46,6 +51,17 @@ triple-barrier labelling, order execution and the GUI.
 | Interface | CustomTkinter GUI in 4 languages, Telegram alerts |
 | Production | cron, watchdog, log rotation, nightly backups, external dead-man's switch |
 
+## Where it went next (V4 → TICKDECK, Aug–Dec 2026)
+
+| Area | What changed |
+|---|---|
+| Market | Moved to Hyperliquid; 10 crypto assets at launch, now 46 assets across crypto, commodities, indices and equities — with exchange trading hours and positions closed before the weekend for the traditional markets |
+| Decisions | 20+ independent “paths” (trend, volume, market structure, liquidity), each with its own measured track record; a fine-tuned local LLM (Qwen 8B) acts as an independent second judge that can only advise or block |
+| Truth | A new journal that reconciles every trade against the exchange as the single source of truth |
+| Operations | systemd services, a one-minute watchdog and an independent five-minute “on-call” check that alerts on any mismatch; morning report, Telegram bot, mobile console |
+| Product | An invited-user console: data leaves the server only through an allow-list of fields, Ed25519-signed, behind Cloudflare Access and a strict CSP; wallet login; Bulgarian and English |
+| Process | Built in tandem with AI agents (Claude Code), with weekly code reviews by seven specialised review agents |
+
 ## What I learned
 
 An honest list, because a portfolio that only shows successes teaches nothing.
@@ -77,6 +93,11 @@ An honest list, because a portfolio that only shows successes teaches nothing.
 6. **A screen without de-duplication can invert a result.** One signal looked like
    +1.59% expected value until clustered entries were collapsed; the same rule then
    measured −4.38%. Same data, opposite sign.
+
+7. **Check what your database actually contains.** In May 2026 an audit showed that
+   326 of the 328 recorded trades were backtest replays, not live trades — every
+   statistic from the previous five sprints rested on two real data points. I rebuilt
+   validation from scratch and adopted one rule: nothing goes live without being measured.
 
 ## Notes
 
