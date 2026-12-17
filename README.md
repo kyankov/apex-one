@@ -1,11 +1,25 @@
 # TICKDECK (formerly APEX One) — infrastructure modules
 
 TICKDECK is a real-time market-data platform I have been building since mid-2025. It runs
-24/7 on an Ubuntu server with real capital: today about **61,000 lines of Python in 83 modules**,
-tracking **46 assets** on Hyperliquid — crypto, gold, silver, oil, stock indices and equities —
+24/7 on an Ubuntu server with real capital, tracking **46 assets** on Hyperliquid — crypto, gold, silver, oil, stock indices and equities —
 through **20+ independent signal paths**, with risk controls, monitoring that reconciles the
 server against the exchange, and a separate web console for invited users
 ([tickdeck.xyz](https://tickdeck.xyz)).
+
+## How a decision is made
+
+```mermaid
+flowchart LR
+    A["Market data<br/>REST + WebSocket<br/>candles, order book, funding"] --> B["Features<br/>+ causal forecasts"]
+    B --> C{"20+ independent paths<br/>trend · volume · structure · liquidity"}
+    C -->|signal| D["Second opinion<br/>LightGBM + local LLM<br/>can advise or block, never open"]
+    D --> E{"Risk gate<br/>daily loss limit · cool-down<br/>trading hours"}
+    E -->|pass| F["Exchange<br/>order + stop + target<br/>placed on the exchange"]
+    E -->|block| X["Logged with the reason"]
+    F --> G[("Journal<br/>reconciled with the exchange")]
+    G --> H["Console + Telegram<br/>morning report"]
+    W["Watchdog 1 min<br/>on-call check 5 min"] -. "alerts on any mismatch" .-> G
+```
 
 This repository is a frozen snapshot from August 2026, when the project was still called
 APEX One and traded a single crypto asset (~38,000 lines across 24 modules at the time).
