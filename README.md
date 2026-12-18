@@ -1,5 +1,9 @@
 # TICKDECK (formerly APEX One) — infrastructure modules
 
+> **Curated sample, not the full system.** TICKDECK trades live capital, so the signal engine,
+> the models and the execution path stay private. This repository was published in one go as a
+> snapshot of the infrastructure layer — that is why its commit history is short.
+
 TICKDECK is a real-time market-data platform I have been building since mid-2025. It runs
 24/7 on an Ubuntu server with real capital, tracking **46 assets** on Hyperliquid — crypto, gold, silver, oil, stock indices and equities —
 through **20+ independent signal paths**, with risk controls, monitoring that reconciles the
@@ -22,10 +26,9 @@ flowchart LR
 ```
 
 This repository is a frozen snapshot from August 2026, when the project was still called
-APEX One and traded a single crypto asset (~38,000 lines across 24 modules at the time).
+APEX One and traded a single crypto asset.
 
-**This repository is a selected sample — roughly 7,400 lines of the infrastructure
-layer.** The signal engine, the ML ensemble and the execution path stay private.
+**This repository is a selected sample of the infrastructure layer.** The signal engine, the ML ensemble and the execution path stay private.
 What is here is the plumbing everything else stands on, and it is the part I am
 happy to be judged by.
 
